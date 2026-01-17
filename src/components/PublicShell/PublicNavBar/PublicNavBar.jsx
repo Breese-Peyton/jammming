@@ -1,7 +1,7 @@
 import { useState } from "react";
-import styles from "./HomeNavBar.module.css";
+import styles from "./PublicNavBar.module.css";
 
-function HomeNavBar(props) {
+function PublicNavBar(props) {
     return (
         <>
             <div className={styles.div}>
@@ -18,4 +18,4 @@ function HomeNavBar(props) {
     );
 }
 
-export default HomeNavBar;
+export default PublicNavBar;

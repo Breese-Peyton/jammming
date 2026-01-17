@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import PublicShell from './components/public/PublicShell.jsx';
-import PrivateShell from './components/private/PrivateShell.jsx';
+import PublicShell from './components/PublicShell/PublicShell.jsx';
+import PrivateShell from './components/PrivateShell/PrivateShell.jsx';
 import './App.css';
 
 function App() {
@@ -13,16 +13,14 @@ function App() {
   const handleLoggedOut = () => {
     setIsAuthenticated(false);
   };
-
-
  
   return (
     <>
-      isAuthenticated ? (
-        <PublicShell onLogin={handleLoggedIn} />
-      ) : (
+      {isAuthenticated ? (
         <PrivateShell onLogout={handleLoggedOut} />
-      )
+      ) : (
+        <PublicShell onLogin={handleLoggedIn} />
+      )}
     </>
   );
 }

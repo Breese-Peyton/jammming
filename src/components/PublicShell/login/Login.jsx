@@ -1,16 +1,17 @@
 import styles from "./Login.module.css";
 
-function Login(props) {
+function Login({ onLogin }) {
 
     const handleLogin = (e) => {
         e.preventDefault();
-        props.onLogin();
-    }
+        onLogin();
+    };
+
     return (
         <>
             <div className={styles.loginContainer}>
                 <h1>Login</h1>
-                <form onSubmit={props.handleLogin}> 
+                <form onSubmit={handleLogin}> 
                     <input type="text" placeholder="Username" />
                     <br />
                     <input type="password" placeholder="Password" />

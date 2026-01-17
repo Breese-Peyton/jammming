@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import Home from '../public/home/Home.jsx';
-import About from '../public/About/About.jsx';
-import Login from '../public/Login/Login.jsx';
-import HomeNavBar from '../public/HomeNavBar/HomeNavBar.jsx';
+import Home from './home/Home.jsx';
+import About from './about/About.jsx';
+import Login from './login/Login.jsx';
+import PublicNavBar from './PublicNavBar/PublicNavBar.jsx';
 
-function PublicShell() {
+function PublicShell(props) {
+
     const [page, setPage] = useState('home');
     const pageHandler = {
         onHome: () => setPage('home'),
@@ -14,11 +15,11 @@ function PublicShell() {
 
     let content = <Home />;
     if (page === 'about') content = <About />;
-    if (page === 'login') content = <Login />;
+    if (page === 'login') content = <Login onLogin={props.onLogin} />;
 
     return (
         <>
-            <HomeNavBar {...pageHandler} />
+            <PublicNavBar {...pageHandler} />
             {content}
         </>
     );
